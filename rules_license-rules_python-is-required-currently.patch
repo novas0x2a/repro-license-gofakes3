@@ -1,0 +1,27 @@
+From 956d85d74910b337fc59a22ca759ed64b697d329 Mon Sep 17 00:00:00 2001
+From: Mike Lundy <mlundy@splunk.com>
+Date: Mon, 11 Aug 2025 18:27:24 -0700
+Subject: [PATCH] rules_python is required currently
+
+https://github.com/bazelbuild/rules_license/issues/145
+---
+ MODULE.bazel | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/MODULE.bazel b/MODULE.bazel
+index 639c7c3..a880bbf 100644
+--- a/MODULE.bazel
++++ b/MODULE.bazel
+@@ -11,8 +11,9 @@ module(
+ # That will require rules_python, which we do not want to force on people who
+ # do not need //tools.
+ 
++bazel_dep(name = "rules_python", version = "0.35.0")
++
+ # Only for development
+ bazel_dep(name = "bazel_skylib", version = "1.7.1", dev_dependency = True)
+ bazel_dep(name = "rules_pkg", version = "1.0.1", dev_dependency = True)
+-bazel_dep(name = "rules_python", version = "0.35.0", dev_dependency = True)
+ bazel_dep(name = "stardoc", version = "0.6.2", dev_dependency = True)
+-- 
+2.43.0

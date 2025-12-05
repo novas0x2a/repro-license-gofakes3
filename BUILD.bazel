@@ -1,0 +1,19 @@
+load("//:defs.bzl", "version_test")
+
+exports_files([
+    "version_test.py",
+])
+
+version_test(
+    name = "traefik",
+    bazel_targets = ["@com_github_traefik_traefik_v3//cmd/traefik"],
+    expected_version = "3.5.4",
+    go_package = "github.com/traefik/traefik/v3",
+)
+
+version_test(
+    name = "gofakes3",
+    bazel_targets = ["@com_github_johannesboyne_gofakes3//cmd/gofakes3"],
+    expected_version = "v0.0.0-20240513200200-99de01ee122d",
+    go_package = "github.com/johannesboyne/gofakes3",
+)
